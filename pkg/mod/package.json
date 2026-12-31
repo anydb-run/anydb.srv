@@ -11,9 +11,6 @@
     "./device/ip": {
       "anydb": "./device/src/ip/proxy.js",
       "workerd": "./device/src/ip/cf.js",
-      "worker": "./device/src/ip/cf.js",
-      "bun": "./device/src/ip/proxy.js",
-      "node": "./device/src/ip/proxy.js",
       "default": "./device/src/ip/proxy.js"
     },
     "./device/*": "./device/*",

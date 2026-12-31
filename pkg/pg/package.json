@@ -25,9 +25,6 @@
       "types": "./index.d.ts",
       "anydb": "./envAnydb.js",
       "workerd": "./envWorkerd.js",
-      "worker": "./envWorkerd.js",
-      "bun": "./envLocal.js",
-      "node": "./envLocal.js",
       "default": "./envLocal.js"
     },
     "./tag": "./tag.js",
@@ -35,21 +32,6 @@
       "types": "./sql.d.ts",
       "anydb": "./anydb.js",
       "workerd": "./cf.js",
-      "worker": "./cf.js",
-      "bun": "./local.js",
-      "node": "./local.js",
-      "default": "./local.js"
-    },
-    "./anydb": {
-      "types": "./sql.d.ts",
-      "default": "./anydb.js"
-    },
-    "./cf": {
-      "types": "./sql.d.ts",
-      "default": "./cf.js"
-    },
-    "./local": {
-      "types": "./sql.d.ts",
       "default": "./local.js"
     },
     "./schema": "./schema.js",

@@ -1,7 +1,5 @@
-// workerd and Hyperdrive socket adapter delegating to @anydb.run/connect/cf/{tls,starttls}.
-
-import cfStartTls from '@anydb.run/connect/cf/starttls'
-import cfTls from '@anydb.run/connect/cf/tls'
+import startTls from '@anydb.run/connect/starttls'
+import tls from '@anydb.run/connect/tls'
 import { ERR_TLS as CONN_ERR_TLS } from '@anydb.run/connect/err'
 
 import { ERR_SOCKET, ERR_TLS, pgErr } from './pgErr.js'
@@ -38,7 +36,7 @@ export const sockCfConnect = async (opt_li) => {
   const [host, port, raw_tls] = optUnpack(SOCK_CF_DEF, opt_li),
     use_tls = Boolean(raw_tls)
   try {
-    return sockWrap(use_tls ? await cfTls(host, port) : await cfStartTls(host, port))
+    return sockWrap(use_tls ? await tls(host, port) : await startTls(host, port))
   } catch (err) {
     throw wrapErr(err)
   }

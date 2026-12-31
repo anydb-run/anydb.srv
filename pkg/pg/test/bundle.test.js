@@ -67,16 +67,16 @@ test('AnyDB bundled SQL excludes both network stacks, including dynamic imports'
 })
 
 test('network entries include only their own socket adapter', async () => {
-  for (const [condition, adapter, other] of [
-    ['workerd', 'sockCf.js', 'sockNode.js'],
-    ['node', 'sockNode.js', 'sockCf.js']
-  ]) {
-    const [text, input_li] = await probe(condition, [condition], basic)
-    expect(input_li).toContain(adapter)
-    expect(input_li).not.toContain(other)
+  for (const condition_li of [['workerd'], [], ['node'], ['bun'], ['worker']]) {
+    const cf = condition_li.includes('workerd'),
+      [text, input_li] = await probe(condition_li[0] ?? 'default', condition_li, basic)
+    expect(input_li).toContain(cf ? 'sockCf.js' : 'sockNode.js')
+    expect(input_li).not.toContain(cf ? 'sockNode.js' : 'sockCf.js')
     for (const name of ['anydb.js', 'd1Wrap.js', 'pgWrap.js', 'tag.js'])
       expect(input_li).not.toContain(name)
-    expect(text).not.toContain(condition === 'node' ? 'cloudflare:sockets' : 'node:net')
+    expect(text.includes('cloudflare:sockets')).toBe(cf)
+    expect(text.includes('node:net')).toBe(!cf)
+    expect(text.includes('node:tls')).toBe(!cf)
   }
 })
 

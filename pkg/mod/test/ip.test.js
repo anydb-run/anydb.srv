@@ -98,10 +98,13 @@ test('device/ip conditional exports tree-shake opposite platform headers', async
       const { output } = await bundle.generate({ format: 'esm', codeSplitting: false })
       return output[0].code
     },
-    cf_code = await bundleOne(['workerd']),
-    anydb_code = await bundleOne(['anydb', 'workerd'])
+    cf_code = await bundleOne(['workerd'])
   expect(cf_code).toContain('cf-connecting-ip')
   expect(cf_code).not.toContain('x-real-ip')
-  expect(anydb_code).toContain('x-real-ip')
-  expect(anydb_code).not.toContain('cf-connecting-ip')
+  // A generic worker must not trust Cloudflare-specific headers.
+  for (const condition_li of [['anydb', 'workerd'], [], ['worker']]) {
+    const code = await bundleOne(condition_li)
+    expect(code).toContain('x-real-ip')
+    expect(code).not.toContain('cf-connecting-ip')
+  }
 })

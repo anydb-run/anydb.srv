@@ -10,31 +10,16 @@
     "./err": "./err.js",
     "./tcp": {
       "workerd": "./cf/tcp.js",
-      "worker": "./cf/tcp.js",
-      "bun": "./node/tcp.js",
-      "node": "./node/tcp.js",
       "default": "./node/tcp.js"
     },
     "./tls": {
       "workerd": "./cf/tls.js",
-      "worker": "./cf/tls.js",
-      "bun": "./node/tls.js",
-      "node": "./node/tls.js",
       "default": "./node/tls.js"
     },
     "./starttls": {
       "workerd": "./cf/starttls.js",
-      "worker": "./cf/starttls.js",
-      "bun": "./node/starttls.js",
-      "node": "./node/starttls.js",
       "default": "./node/starttls.js"
-    },
-    "./cf/tcp": "./cf/tcp.js",
-    "./cf/tls": "./cf/tls.js",
-    "./cf/starttls": "./cf/starttls.js",
-    "./node/tcp": "./node/tcp.js",
-    "./node/tls": "./node/tls.js",
-    "./node/starttls": "./node/starttls.js"
+    }
   },
   "scripts": {
     "test": "bun test"

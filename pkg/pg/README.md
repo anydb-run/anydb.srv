@@ -40,13 +40,13 @@ postgresql://alice@localhost/app?options=-c%20anydb.foreign_key_checks%3Don
 
 ## 选择平台
 
-AnyDB 和 Cloudflare 都使用 workerd。构建 AnyDB Worker 时显式添加 `anydb` 条件，例如给 Bun.build 传入 `conditions: ['anydb', 'workerd']`。`anydb` 优先于 `workerd`。未设置该条件时，`workerd` 或 `worker` 选择 Cloudflare，Bun 和 Node 默认选择本地驱动。
+查询统一从 `@anydb.run/pg/sql` 导入，兼容接口从 `@anydb.run/pg` 导入。构建工具按 `package.json` 中的条件顺序选择驱动。
 
-也可将示例中的导入路径换成固定入口。
+- AnyDB Worker 同时启用 `anydb` 和 `workerd`。`anydb` 优先，直接调用进程内绑定的 `prepare().raw()`。
+- Cloudflare Workers 通过 `workerd` 选择 Hyperdrive，读取绑定的 `connectionString`，使用 `cloudflare:sockets`。
+- Node 和 Bun 走 `default`，通过 Node 网络接口连接 PostgreSQL。
 
-- `@anydb.run/pg/anydb` 接收进程内绑定，通过原生 `prepare().raw()` 读取数组。
-- `@anydb.run/pg/cf` 接收 Hyperdrive 绑定，读取 `connectionString`，使用 `cloudflare:sockets`。
-- `@anydb.run/pg/local` 接收连接串或已有连接配置，使用 Node 的网络接口。
+原来从 `@anydb.run/pg/anydb`、`@anydb.run/pg/cf` 或 `@anydb.run/pg/local` 导入的代码，改用 `@anydb.run/pg/sql`。自定义构建如果只启用了 `worker`，请改用 `workerd`。
 
 在包目录执行 `bun run size` 可查看各入口的原始字节数、压缩字节数、gzip 字节数和模块列表。
 

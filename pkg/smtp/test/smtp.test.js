@@ -252,7 +252,7 @@ test('smtpSendTry fails over sequentially and aggregates errors when all fail', 
   }
 })
 
-test('smtp workerd bundle includes connect/cf.js and excludes node sockets', async () => {
+test('smtp workerd bundle includes cloudflare:sockets and excludes node sockets', async () => {
   const virtual_id = resolve(import.meta.dirname, '../probe.js')
   await using bundle = await rolldown({
     input: 'virtual:smtp-probe',

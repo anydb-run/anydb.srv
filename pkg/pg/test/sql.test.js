@@ -1,9 +1,8 @@
 import { expect, test } from 'bun:test'
-import anydb from '@anydb.run/pg/anydb'
-import local from '@anydb.run/pg/local'
 import open from '@anydb.run/pg/sql'
 import { schemaAssert, identQuote, schemaTable } from '@anydb.run/pg/schema'
 import { U128, U128_MAX } from '@anydb.run/pg/u64'
+import anydb from '../anydb.js'
 import { PG_OPT_APPLICATION, PG_OPT_STARTUP } from '../pgOpt.js'
 import { pgTargetOptResolve } from '../pgUrl.js'
 
@@ -130,7 +129,6 @@ if (pg_url) {
   test('local wire queries preserve arrays and recover after a server error', async () => {
     const [query, end] = await open(pg_url)
     try {
-      expect(open).toBe(local)
       expect(await query('SELECT $1::text, $2::bytea', ['abc', new Uint8Array([1, 2])])).toEqual([
         ['abc', new Uint8Array([1, 2])]
       ])

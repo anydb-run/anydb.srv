@@ -1,8 +1,6 @@
-// Node and Bun TCP/TLS socket adapter delegating to @anydb.run/connect/node/{tls,starttls}.
-
 import { ERR_TLS as CONN_ERR_TLS } from '@anydb.run/connect/err'
-import nodeStartTls from '@anydb.run/connect/node/starttls'
-import nodeTls from '@anydb.run/connect/node/tls'
+import startTls from '@anydb.run/connect/starttls'
+import tls from '@anydb.run/connect/tls'
 
 import { ERR_SOCKET, ERR_TLS, pgErr } from './pgErr.js'
 import { optUnpack } from './pgOpt.js'
@@ -48,7 +46,7 @@ export const sockNodeConnect = async (opt_li) => {
     tls_opt = [server_name, ca, insecure]
   try {
     return sockWrap(
-      use_tls ? await nodeTls(host, port, 0, tls_opt) : await nodeStartTls(host, port, 0, tls_opt)
+      use_tls ? await tls(host, port, 0, tls_opt) : await startTls(host, port, 0, tls_opt)
     )
   } catch (err) {
     throw wrapErr(err)

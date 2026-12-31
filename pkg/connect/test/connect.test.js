@@ -6,11 +6,11 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { TLSSocket, createServer as createTlsServer } from 'node:tls'
 import { rolldown } from 'rolldown'
-import { SOCK_CLOSE, SOCK_READ, SOCK_START_TLS, SOCK_WRITE } from '../index.js'
-import { ERR_TIMEOUT } from '../err.js'
-import nodeStartTls from '../node/starttls.js'
-import nodeTcp from '../node/tcp.js'
-import nodeTls from '../node/tls.js'
+import { SOCK_CLOSE, SOCK_READ, SOCK_START_TLS, SOCK_WRITE } from '@anydb.run/connect'
+import { ERR_TIMEOUT } from '@anydb.run/connect/err'
+import startTls from '@anydb.run/connect/starttls'
+import tcp from '@anydb.run/connect/tcp'
+import tls from '@anydb.run/connect/tls'
 
 const ENC = new TextEncoder(),
   DEC = new TextDecoder(),
@@ -42,12 +42,12 @@ const ENC = new TextEncoder(),
     return [dir, readFileSync(key_path), readFileSync(cert_path)]
   }
 
-test('node/tcp round-trips bytes with 4-element tuple', async () => {
+test('default tcp round-trips bytes with 4-element tuple', async () => {
   const srv = createNetServer((sock) => {
     sock.on('data', (chunk) => sock.write(chunk))
   })
   await new Promise((done) => srv.listen(0, '127.0.0.1', done))
-  const sock = await nodeTcp('127.0.0.1', srv.address().port, 2000)
+  const sock = await tcp('127.0.0.1', srv.address().port, 2000)
   try {
     expect(sock.length).toBe(4)
     await sock[SOCK_WRITE](ENC.encode('ping'))
@@ -58,7 +58,7 @@ test('node/tcp round-trips bytes with 4-element tuple', async () => {
   }
 })
 
-test('node/tls and node/starttls run over TCP base connection', async () => {
+test('default tls and starttls run over TCP base connection', async () => {
   const [cert_dir, key, cert] = certGen(),
     tls_srv = createTlsServer({ key, cert }, (sock) => {
       sock.on('data', (chunk) => sock.write(chunk))
@@ -79,7 +79,7 @@ test('node/tls and node/starttls run over TCP base connection', async () => {
   await new Promise((done) => tls_srv.listen(0, '127.0.0.1', done))
   await new Promise((done) => starttls_srv.listen(0, '127.0.0.1', done))
   try {
-    await using s1 = await nodeTls('127.0.0.1', tls_srv.address().port, 2000, [
+    await using s1 = await tls('127.0.0.1', tls_srv.address().port, 2000, [
       '127.0.0.1',
       cert,
       false
@@ -88,7 +88,7 @@ test('node/tls and node/starttls run over TCP base connection', async () => {
     await s1[SOCK_WRITE](ENC.encode('tls-ok'))
     expect(DEC.decode(await s1[SOCK_READ]())).toBe('tls-ok')
 
-    await using s2 = await nodeStartTls('127.0.0.1', starttls_srv.address().port, 2000, [
+    await using s2 = await startTls('127.0.0.1', starttls_srv.address().port, 2000, [
       '127.0.0.1',
       undefined,
       true
@@ -116,7 +116,7 @@ test('connect timeout rejects with ERR_TIMEOUT', async () => {
   await new Promise((done) => hang_srv.listen(0, '127.0.0.1', done))
   let caught = null
   try {
-    await nodeTls('127.0.0.1', hang_srv.address().port, 60)
+    await tls('127.0.0.1', hang_srv.address().port, 60)
   } catch (err) {
     caught = err
   } finally {

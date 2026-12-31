@@ -12,10 +12,17 @@
 anydb-srv build
 ```
 
-- AnyDB 构建条件：`conditions: ['anydb', 'workerd']`，零外部依赖
-- Cloudflare 构建条件：`conditions: ['workerd']`，仅保留 `cloudflare:sockets` 外部依赖
-- 静态事件编号：`gen/evt_id.prod.js` 在打包阶段替换开发态模块
-- 静态 WASM 资源：只有实际引用 `captcha` 时才打包 `captcha.wasm`
+打包时用 `gen/evt_id.prod.js` 替换开发态事件编号。只有引用 `captcha` 时才打包 `captcha.wasm`。
+
+## 平台入口
+
+应用统一导入 `@anydb.run/pg/sql` 和 `@anydb.run/mod/device/ip`。构建工具按目标选择实现。
+
+- Cloudflare Workers 启用 `workerd`，通过 Hyperdrive 访问数据库，从 `CF-Connecting-IP` 读取客户端地址。[Wrangler 默认支持该条件](https://developers.cloudflare.com/workers/wrangler/bundling/#conditional-exports)。自定义构建只指定 `worker` 时需改用 `workerd`。
+- AnyDB Worker 同时启用 `anydb` 和 `workerd`。`anydb` 优先，使用进程内数据库绑定，从代理请求头读取客户端地址。
+- Node 和 Bun 使用 `default`，无需指定平台条件。
+
+TCP、TLS 和 STARTTLS 分别从 `@anydb.run/connect/tcp`、`@anydb.run/connect/tls` 和 `@anydb.run/connect/starttls` 导入。移除旧路径中的 `cf/` 或 `node/` 即可。`workerd` 使用 `cloudflare:sockets`，默认实现使用 Node 网络接口。
 
 ## 部署流水线
 
