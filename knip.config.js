@@ -110,7 +110,7 @@ export default {
     'pkg/cli': {
       entry: ['src/*.js', 'src/cmd/*.js', 'src/lib/*.js', 'test/*.test.js']
     },
-    'pkg/mod': {
+    mod: {
       entry: [
         '*/dep.js',
         '*/scope.js',

@@ -28,7 +28,7 @@
     "pkg/hook",
     "pkg/deploy/*",
     "pkg/cli",
-    "pkg/mod",
+    "mod",
     "sslops"
   ],
   "type": "module",

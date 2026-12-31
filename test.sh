@@ -40,5 +40,6 @@ done
 TEST_URL="postgresql://anydb:${PG_PASS}@127.0.0.1:${PG_PORT}/anydb"
 (cd pkg/pg && ANYDB_PG_TEST_URL="$TEST_URL" bun test)
 GEN_TEST_PG_URL="$TEST_URL" bun test --timeout 60000 pkg/gen/test
-MOD_TEST_PG_URL="$TEST_URL" bun test --timeout 60000 pkg/mod/test
+MOD_TEST_PG_URL="$TEST_URL" bun test --timeout 60000 mod/test
+./sslops/sh/gen.js
 SSLOPS_TEST_PG_URL="$TEST_URL" bun test --timeout 60000 sslops/test

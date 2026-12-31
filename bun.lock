@@ -13,6 +13,16 @@
         "rolldown": "^1.6.0",
       },
     },
+    "mod": {
+      "name": "@anydb.run/mod",
+      "version": "0.1.0",
+      "dependencies": {
+        "@anydb.run/cookie": "workspace:*",
+        "@anydb.run/gen": "workspace:*",
+        "@anydb.run/pg": "workspace:*",
+        "@anydb.run/smtp": "workspace:*",
+      },
+    },
     "pkg/acme": {
       "name": "@anydb.run/acme",
       "version": "0.1.0",
@@ -200,16 +210,6 @@
         "@3-/write": "^0.1.2",
       },
     },
-    "pkg/mod": {
-      "name": "@anydb.run/mod",
-      "version": "0.1.0",
-      "dependencies": {
-        "@anydb.run/cookie": "workspace:*",
-        "@anydb.run/gen": "workspace:*",
-        "@anydb.run/pg": "workspace:*",
-        "@anydb.run/smtp": "workspace:*",
-      },
-    },
     "pkg/pg": {
       "name": "@anydb.run/pg",
       "version": "0.1.0",
@@ -323,7 +323,7 @@
 
     "@anydb.run/kill": ["@anydb.run/kill@workspace:pkg/kill"],
 
-    "@anydb.run/mod": ["@anydb.run/mod@workspace:pkg/mod"],
+    "@anydb.run/mod": ["@anydb.run/mod@workspace:mod"],
 
     "@anydb.run/pg": ["@anydb.run/pg@workspace:pkg/pg"],
 

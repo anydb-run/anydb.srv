@@ -15,7 +15,7 @@ const SKIP_DIR_SET = new Set([
     'tpl'
   ]),
   SKIP_PATH_RE =
-    /(?:^|\/)(?:gen|dist|node_modules|\.git|\.codegraph|conf\.example|tpl|pkg\/mod\/captcha\/runtime)(?:\/|$)/,
+    /(?:^|\/)(?:gen|dist|node_modules|\.git|\.codegraph|conf\.example|tpl|mod\/captcha\/runtime)(?:\/|$)/,
   isConstDecl = (stmt) => stmt?.type === 'VariableDeclaration' && stmt.kind === 'const',
   isExportConst = (stmt) =>
     stmt?.type === 'ExportNamedDeclaration' && isConstDecl(stmt.declaration),

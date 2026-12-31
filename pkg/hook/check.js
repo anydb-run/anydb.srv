@@ -6,7 +6,7 @@ import ERR from '@3-/log/ERR.js'
 import { styleRun } from './styleFix.js'
 
 const SKIP_RE =
-    /(?:^|\/)(?:gen|dist|node_modules|\.git|\.codegraph|conf\.example|tpl|pkg\/mod\/captcha\/runtime)(?:\/|$)/,
+    /(?:^|\/)(?:gen|dist|node_modules|\.git|\.codegraph|conf\.example|tpl|mod\/captcha\/runtime)(?:\/|$)/,
   FMT_EXT_RE = /\.(?:js|json|jsonc)$/,
   IGNORE_PATTERNS = ['**/gen/**', '**/dist/**', '**/node_modules/**', '**/runtime/**'],
   isExec = (file_path) => {
