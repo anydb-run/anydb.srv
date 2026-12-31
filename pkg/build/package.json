@@ -1,0 +1,14 @@
+{
+  "name": "@anydb.run/build",
+  "version": "0.1.0",
+  "description": "Dual-target Rolldown bundler for AnyDB Worker and Cloudflare Workers",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "rolldown": "^1.6.0"
+  }
+}

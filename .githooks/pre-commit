@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ -x ./sh/hook.js ]; then
+  exec ./sh/hook.js pre-commit
+elif [ -x ./node_modules/.bin/anydb-hook ]; then
+  exec node ./node_modules/.bin/anydb-hook pre-commit
+else
+  exec node ./pkg/hook/bin/anydb-hook.js pre-commit
+fi

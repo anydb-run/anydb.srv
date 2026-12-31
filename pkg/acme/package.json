@@ -1,0 +1,22 @@
+{
+  "name": "@anydb.run/acme",
+  "version": "0.1.0",
+  "description": "Pure WebCrypto ACME v2 directory discovery, ES256/RS256 JWS, account, order, CSR, and certificate client",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./client": "./src/client.js",
+    "./csr": "./src/csr.js",
+    "./jws": "./src/jws.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/x509": "workspace:*"
+  }
+}

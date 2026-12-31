@@ -1,0 +1,4 @@
+-
+  dir:
+    - ./pkg/mod/*/i18n
+  from: zh

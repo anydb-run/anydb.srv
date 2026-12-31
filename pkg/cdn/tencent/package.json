@@ -1,0 +1,23 @@
+{
+  "name": "@anydb.run/cdn-tencent",
+  "version": "0.1.0",
+  "description": "Zero-Node Tencent Cloud EdgeOne domain certificate binding and SSL certificate sync/cleanup",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./api": "./src/api.js",
+    "./ssl": "./src/ssl.js",
+    "./teo": "./src/teo.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/cloud-sign": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  }
+}

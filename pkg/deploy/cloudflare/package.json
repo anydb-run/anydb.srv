@@ -1,0 +1,15 @@
+{
+  "name": "@anydb.run/deploy-cloudflare",
+  "version": "0.1.0",
+  "description": "Wrangler-free Cloudflare Workers deployment and Hyperdrive sync",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./pgUrl": "./pgUrl.js"
+  },
+  "dependencies": {
+    "@anydb.run/build": "workspace:*"
+  }
+}

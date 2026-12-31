@@ -1,0 +1,25 @@
+{
+  "name": "@anydb.run/dns-aliyun",
+  "version": "0.1.0",
+  "description": "Zero-Node Aliyun DNS ACS3 adapter with 429/5xx retry, pagination checks, and safe multi-value TXT challenges",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./client": "./src/client.js",
+    "./record": "./src/record.js",
+    "./challenge": "./src/challenge.js",
+    "./driver": "./src/driver.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/cloud-sign": "workspace:*",
+    "@anydb.run/dns": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  }
+}

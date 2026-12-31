@@ -1,0 +1,46 @@
+{
+  "name": "anydb.srv",
+  "private": true,
+  "workspaces": [
+    "pkg/connect",
+    "pkg/cookie",
+    "pkg/cert",
+    "pkg/cloud/sign",
+    "pkg/x509",
+    "pkg/acme",
+    "pkg/dns/core",
+    "pkg/dns/cloudflare",
+    "pkg/dns/huawei",
+    "pkg/dns/aliyun",
+    "pkg/dns/tencent",
+    "pkg/cdn/aliyun",
+    "pkg/cdn/tencent",
+    "pkg/cdn/cloudflare",
+    "pkg/cert-flow",
+    "pkg/trigger",
+    "pkg/pg",
+    "pkg/smtp",
+    "pkg/gen",
+    "pkg/build",
+    "pkg/watch",
+    "pkg/serve",
+    "pkg/kill",
+    "pkg/hook",
+    "pkg/deploy/*",
+    "pkg/cli",
+    "pkg/mod",
+    "sslops"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepare": "./sh/hook.js install"
+  },
+  "devDependencies": {
+    "@3-/log": "^0.1.9",
+    "@anydb.run/cli": "workspace:*",
+    "@anydb.run/gen": "workspace:*",
+    "@anydb.run/hook": "workspace:*",
+    "@anydb.run/kill": "workspace:*",
+    "rolldown": "^1.6.0"
+  }
+}

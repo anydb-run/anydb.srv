@@ -1,0 +1,6 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "ignorePatterns": ["**/*.md", "**/runtime/**", "**/gen/**", "**/dist/**"]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@anydb.run/cloud-sign",
+  "version": "0.1.0",
+  "description": "Multi-cloud request signing (Aliyun ACS3, Huawei SDK-HMAC-SHA256, Tencent TC3, Cloudflare auth), RFC3986 encoding, pagination, and backoff retry",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./encoding": "./src/encoding.js",
+    "./hash": "./src/hash.js",
+    "./acs3": "./src/acs3.js",
+    "./huawei": "./src/huawei.js",
+    "./tc3": "./src/tc3.js",
+    "./cloudflare": "./src/cloudflare.js",
+    "./page": "./src/page.js",
+    "./retry": "./src/retry.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {}
+}

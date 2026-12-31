@@ -1,0 +1,24 @@
+{
+  "name": "@anydb.run/hook",
+  "version": "0.1.0",
+  "description": "Reusable git pre-commit hook and oxlint, oxfmt, knip runner",
+  "license": "MulanPSL-2.0",
+  "bin": {
+    "anydb-hook": "./bin/anydb-hook.js"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./check": "./check.js",
+    "./styleFix": "./styleFix.js"
+  },
+  "dependencies": {
+    "@3-/log": "^0.1.9",
+    "@3-/write": "^0.1.2",
+    "knip": "^6.58.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.50.0",
+    "yuku": "^0.31.0"
+  }
+}

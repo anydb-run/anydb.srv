@@ -1,0 +1,28 @@
+{
+  "name": "@anydb.run/gen",
+  "version": "0.1.0",
+  "description": "Schema-aware SQL AST compiler, oxc-parser route generator, audit view emitter, and per-table upgrade engine for AnyDB services",
+  "type": "module",
+  "license": "MulanPSL-2.0",
+  "sideEffects": false,
+  "exports": {
+    "./sqlAst.js": "./sqlAst.js",
+    "./routeAst.js": "./routeAst.js",
+    "./scan.js": "./scan.js",
+    "./topo.js": "./topo.js",
+    "./auditGen.js": "./auditGen.js",
+    "./evtIdGen.js": "./evtIdGen.js",
+    "./emit.js": "./emit.js",
+    "./upgrade.js": "./upgrade.js",
+    "./driftCheck.js": "./driftCheck.js",
+    "./confExample.js": "./confExample.js",
+    "./mailStyle.js": "./mailStyle.js",
+    "./mailTpl.js": "./mailTpl.js"
+  },
+  "dependencies": {
+    "@anydb.run/pg": "workspace:*",
+    "@i18n.site/bfmt": "^0.1.0",
+    "oxc-parser": "^0.165.1",
+    "pgsql-parser": "^18.4.14"
+  }
+}

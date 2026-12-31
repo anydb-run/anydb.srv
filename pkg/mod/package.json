@@ -1,0 +1,42 @@
+{
+  "name": "@anydb.run/mod",
+  "version": "0.1.0",
+  "description": "Reusable database modules for AnyDB services",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    "./device": "./device/index.js",
+    "./device/ip": {
+      "anydb": "./device/src/ip/proxy.js",
+      "workerd": "./device/src/ip/cf.js",
+      "worker": "./device/src/ip/cf.js",
+      "bun": "./device/src/ip/proxy.js",
+      "node": "./device/src/ip/proxy.js",
+      "default": "./device/src/ip/proxy.js"
+    },
+    "./device/*": "./device/*",
+    "./evt": "./evt/index.js",
+    "./evt/*": "./evt/*",
+    "./captcha": "./captcha/index.js",
+    "./captcha/*": "./captcha/*",
+    "./file": "./file/index.js",
+    "./file/*": "./file/*",
+    "./logo": "./logo/index.js",
+    "./logo/*": "./logo/*",
+    "./auth": "./auth/index.js",
+    "./auth/*": "./auth/*",
+    "./site": "./site/index.js",
+    "./site/*": "./site/*",
+    "./smtp": "./smtp/index.js",
+    "./smtp/*": "./smtp/*",
+    "./webc/*": "./webc/*"
+  },
+  "dependencies": {
+    "@anydb.run/cookie": "workspace:*",
+    "@anydb.run/gen": "workspace:*",
+    "@anydb.run/pg": "workspace:*",
+    "@anydb.run/smtp": "workspace:*"
+  }
+}

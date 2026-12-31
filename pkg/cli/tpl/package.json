@@ -1,0 +1,17 @@
+{
+  "name": "",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "./sh/hook.js install"
+  },
+  "dependencies": {
+    "@anydb.run/mod": "^0.1.0",
+    "@anydb.run/pg": "^0.1.0"
+  },
+  "devDependencies": {
+    "@anydb.run/cli": "^0.1.0",
+    "@anydb.run/hook": "^0.1.0",
+    "@anydb.run/kill": "^0.1.0"
+  }
+}

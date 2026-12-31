@@ -1,0 +1,24 @@
+{
+  "name": "@anydb.run/cdn-aliyun",
+  "version": "0.1.0",
+  "description": "Zero-Node Aliyun CDN HTTPS binding, ESA certificate sync, and CAS expired certificate cleanup",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./api": "./src/api.js",
+    "./cdn": "./src/cdn.js",
+    "./esa": "./src/esa.js",
+    "./cas": "./src/cas.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/cloud-sign": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  }
+}

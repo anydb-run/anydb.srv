@@ -1,0 +1,65 @@
+{
+  "name": "@anydb.run/pg",
+  "version": "0.1.0",
+  "description": "PostgreSQL array queries and D1 compatibility for AnyDB, Cloudflare Workers, Bun and Node",
+  "keywords": [
+    "anydb",
+    "d1",
+    "pg",
+    "postgres",
+    "worker",
+    "workerd"
+  ],
+  "license": "MulanPSL-2.0",
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "examples/query.js",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "anydb": "./envAnydb.js",
+      "workerd": "./envWorkerd.js",
+      "worker": "./envWorkerd.js",
+      "bun": "./envLocal.js",
+      "node": "./envLocal.js",
+      "default": "./envLocal.js"
+    },
+    "./tag": "./tag.js",
+    "./sql": {
+      "types": "./sql.d.ts",
+      "anydb": "./anydb.js",
+      "workerd": "./cf.js",
+      "worker": "./cf.js",
+      "bun": "./local.js",
+      "node": "./local.js",
+      "default": "./local.js"
+    },
+    "./anydb": {
+      "types": "./sql.d.ts",
+      "default": "./anydb.js"
+    },
+    "./cf": {
+      "types": "./sql.d.ts",
+      "default": "./cf.js"
+    },
+    "./local": {
+      "types": "./sql.d.ts",
+      "default": "./local.js"
+    },
+    "./schema": "./schema.js",
+    "./u64": "./u64.js"
+  },
+  "scripts": {
+    "test": "bun test",
+    "size": "PG_SIZE=1 bun test test/bundle.test.js"
+  },
+  "dependencies": {
+    "@anydb.run/connect": "workspace:*"
+  }
+}

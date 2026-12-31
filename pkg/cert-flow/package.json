@@ -1,0 +1,28 @@
+{
+  "name": "@anydb.run/cert-flow",
+  "version": "0.1.0",
+  "description": "Storage-agnostic certificate issuance, DNS ownership, CDN, Cloudflare SaaS, push, alert, cleanup, and view state machines",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./constant": "./src/constant.js",
+    "./issue": "./src/issue.js",
+    "./dns": "./src/dns.js",
+    "./cdn": "./src/cdn.js",
+    "./saas": "./src/saas.js",
+    "./push": "./src/push.js",
+    "./alert": "./src/alert.js",
+    "./cleanup": "./src/cleanup.js",
+    "./view": "./src/view.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/x509": "workspace:*"
+  }
+}

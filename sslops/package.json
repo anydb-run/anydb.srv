@@ -1,0 +1,32 @@
+{
+  "name": "anydb-srv-sslops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "./sh/hook.js install"
+  },
+  "dependencies": {
+    "@anydb.run/acme": "workspace:*",
+    "@anydb.run/cdn-aliyun": "workspace:*",
+    "@anydb.run/cdn-cloudflare": "workspace:*",
+    "@anydb.run/cdn-tencent": "workspace:*",
+    "@anydb.run/cert-flow": "workspace:*",
+    "@anydb.run/deploy-anydb": "workspace:*",
+    "@anydb.run/dns": "workspace:*",
+    "@anydb.run/dns-aliyun": "workspace:*",
+    "@anydb.run/dns-cloudflare": "workspace:*",
+    "@anydb.run/dns-huawei": "workspace:*",
+    "@anydb.run/dns-tencent": "workspace:*",
+    "@anydb.run/mod": "workspace:*",
+    "@anydb.run/pg": "workspace:*",
+    "@anydb.run/trigger": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  },
+  "devDependencies": {
+    "@anydb.run/build": "workspace:*",
+    "@anydb.run/cli": "workspace:*",
+    "@anydb.run/gen": "workspace:*",
+    "@anydb.run/hook": "workspace:*",
+    "@anydb.run/kill": "workspace:*"
+  }
+}

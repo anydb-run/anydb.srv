@@ -1,0 +1,22 @@
+{
+  "name": "@anydb.run/x509",
+  "version": "0.1.0",
+  "description": "Pure WebCrypto/ESM DER codec, X.509 parsing (SAN, validity, SHA-256 fingerprint, basic chain checks), domain matching, and renewal window helpers",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./encoding": "./src/encoding.js",
+    "./der": "./src/der.js",
+    "./x509": "./src/x509.js",
+    "./domain": "./src/domain.js",
+    "./time": "./src/time.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {}
+}

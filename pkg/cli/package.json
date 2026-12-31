@@ -1,0 +1,37 @@
+{
+  "name": "@anydb.run/cli",
+  "version": "0.1.0",
+  "description": "CLI and wrangler-free deployment tool for AnyDB and Cloudflare Workers",
+  "license": "MulanPSL-2.0",
+  "bin": {
+    "anydb-srv": "./bin/anydb-srv.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "tpl",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/main.js",
+    "./src/cmd/*": "./src/cmd/*",
+    "./src/lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@3-/log": "^0.1.9",
+    "@3-/write": "^0.1.2",
+    "@anydb.run/build": "workspace:*",
+    "@anydb.run/cert": "workspace:*",
+    "@anydb.run/deploy-anydb": "workspace:*",
+    "@anydb.run/deploy-cloudflare": "workspace:*",
+    "@anydb.run/gen": "workspace:*",
+    "@anydb.run/hook": "workspace:*",
+    "@anydb.run/mod": "workspace:*",
+    "@anydb.run/pg": "workspace:*",
+    "@anydb.run/serve": "workspace:*",
+    "@anydb.run/watch": "workspace:*",
+    "yargs": "^18.2.1"
+  }
+}

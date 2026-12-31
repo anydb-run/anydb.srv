@@ -1,0 +1,14 @@
+{
+  "name": "@anydb.run/serve",
+  "version": "0.1.0",
+  "description": "Zero-third-party Node http/https bridge for Web Standard Fetch handlers with optional TLS",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "@3-/log": "^0.1.9"
+  }
+}

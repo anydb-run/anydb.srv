@@ -1,0 +1,20 @@
+{
+  "name": "@anydb.run/smtp",
+  "version": "0.1.0",
+  "description": "Zero-dependency tree-shakeable SMTP client built on @anydb.run/connect",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./const": "./const.js",
+    "./mime": "./mime.js",
+    "./proto": "./proto.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/connect": "workspace:*"
+  }
+}

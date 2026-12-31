@@ -1,0 +1,84 @@
+name: anydb-srv-dev
+
+services:
+  pg:
+    image: ${PG_IMAGE:-anydb/pg:latest}
+    environment:
+      POSTGRES_DB: anydb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请设置 POSTGRES_PASSWORD}
+    ports:
+      - '127.0.0.1:${PG_PORT:-45432}:5432'
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U postgres -d anydb -c "SELECT '255'::u8"
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    user: '10001:10001'
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:?请设置 RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?请设置 RUSTFS_SECRET_KEY}
+      RUSTFS_ADDRESS: '0.0.0.0:9000'
+      RUSTFS_CONSOLE_ADDRESS: '0.0.0.0:9001'
+      RUSTFS_CONSOLE_ENABLE: 'true'
+      RUSTFS_VOLUMES: '/data'
+      RUSTFS_REGION: '${S3_REGION:-us-east-1}'
+    ports:
+      - '127.0.0.1:${S3_PORT:-49000}:9000'
+      - '127.0.0.1:${S3_CONSOLE_PORT:-49001}:9001'
+    volumes:
+      - rustfs_data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          wget -q -O /dev/null http://127.0.0.1:9000/health || curl -sf http://127.0.0.1:9000/health > /dev/null
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  imgproxy:
+    image: ghcr.io/imgproxy/imgproxy:latest
+    environment:
+      IMGPROXY_USE_S3: 'true'
+      IMGPROXY_S3_ENDPOINT: 'http://rustfs:9000'
+      IMGPROXY_S3_REGION: '${S3_REGION:-us-east-1}'
+      AWS_ACCESS_KEY_ID: '${RUSTFS_ACCESS_KEY:?请设置 RUSTFS_ACCESS_KEY}'
+      AWS_SECRET_ACCESS_KEY: '${RUSTFS_SECRET_KEY:?请设置 RUSTFS_SECRET_KEY}'
+      IMGPROXY_ENFORCE_AVIF: 'true'
+      IMGPROXY_FORMAT_QUALITY: 'avif=65'
+      IMGPROXY_MAX_SRC_RESOLUTION: '32'
+      IMGPROXY_ENABLE_AVIF_DETECTION: 'true'
+    depends_on:
+      rustfs:
+        condition: service_healthy
+
+  img-proxy:
+    image: nginx:alpine
+    ports:
+      - '127.0.0.1:${IMG_PORT:-49002}:80'
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - img_cache:/var/cache/nginx/img
+    depends_on:
+      - imgproxy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          wget -q -O /dev/null http://127.0.0.1/health
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pg_data:
+  rustfs_data:
+  img_cache:

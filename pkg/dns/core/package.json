@@ -1,0 +1,24 @@
+{
+  "name": "@anydb.run/dns",
+  "version": "0.1.0",
+  "description": "Unified multi-cloud DNS driver contract, safe multi-value TXT merge/ownership diff, record helpers, and Web DoH propagation probe",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./txt": "./src/txt.js",
+    "./record": "./src/record.js",
+    "./doh": "./src/doh.js",
+    "./driver": "./src/driver.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/cloud-sign": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  }
+}

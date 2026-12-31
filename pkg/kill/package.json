@@ -1,0 +1,16 @@
+{
+  "name": "@anydb.run/kill",
+  "version": "0.1.0",
+  "description": "PID-file process replacement helper with graceful stop and post-exit wait",
+  "license": "MulanPSL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "@3-/log": "^0.1.9",
+    "@3-/sleep": "^0.0.4",
+    "@3-/write": "^0.1.2"
+  }
+}

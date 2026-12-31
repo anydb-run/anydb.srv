@@ -1,0 +1,21 @@
+{
+  "name": "@anydb.run/trigger",
+  "version": "0.1.0",
+  "description": "Zero-Node AnyDB Worker trigger envelope parser, path router, cert.* event guard, ack/retry wrapper, and in-memory test fixture",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./envelope": "./src/envelope.js",
+    "./cert": "./src/cert.js",
+    "./handler": "./src/handler.js",
+    "./fixture": "./src/fixture.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {}
+}

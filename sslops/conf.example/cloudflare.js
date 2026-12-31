@@ -1,0 +1,13 @@
+export const WORKER_NAME = 'xxx',
+  SRV_API = 'https://xxx',
+  PG_URL = 'postgresql://xxx',
+  PG_CACHE = 'xxx',
+  CLOUDFLARE_ACCOUNT_ID = 'xxx',
+  CLOUDFLARE_API_TOKEN = 'xxx',
+  SSLOPS_MASTER_KEY = 'xxx',
+  S3_ENDPOINT = 'xxx',
+  S3_BUCKET = 'xxx',
+  S3_REGION = 'xxx',
+  S3_ACCESS_KEY = 'xxx',
+  S3_SECRET_KEY = 'xxx',
+  LOGO_ORIGIN = 'xxx'

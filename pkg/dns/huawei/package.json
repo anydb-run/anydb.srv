@@ -1,0 +1,25 @@
+{
+  "name": "@anydb.run/dns-huawei",
+  "version": "0.1.0",
+  "description": "Zero-Node Huawei Cloud DNS v2 adapter with SDK-HMAC-SHA256 signing, 429/5xx retry, and safe multi-value TXT challenges",
+  "license": "MulanPSL-2.0",
+  "files": [
+    "src/*.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./client": "./src/client.js",
+    "./record": "./src/record.js",
+    "./challenge": "./src/challenge.js",
+    "./driver": "./src/driver.js"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anydb.run/cloud-sign": "workspace:*",
+    "@anydb.run/dns": "workspace:*",
+    "@anydb.run/x509": "workspace:*"
+  }
+}

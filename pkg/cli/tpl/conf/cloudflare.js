@@ -1,0 +1,12 @@
+export const WORKER_NAME = 'my-srv',
+  SRV_API = 'https://api.example.com',
+  PG_URL = 'postgresql://user:pass@db.example.com:5432/app?sslmode=require',
+  PG_CACHE = '1',
+  CLOUDFLARE_ACCOUNT_ID = '',
+  CLOUDFLARE_API_TOKEN = '',
+  S3_ENDPOINT = '',
+  S3_BUCKET = '',
+  S3_REGION = 'us-east-1',
+  S3_ACCESS_KEY = '',
+  S3_SECRET_KEY = '',
+  LOGO_ORIGIN = ''
