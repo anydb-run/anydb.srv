@@ -6,8 +6,11 @@ import { pathToFileURL } from 'node:url'
 let import_seq = 0
 
 const ENV_NAME_RE = /^[a-z0-9][a-z0-9_-]*$/i,
-  freshImport = (file) =>
-    import(pathToFileURL(file).href + '?t=' + Date.now() + '-' + ++import_seq),
+  freshImport = (file) => {
+    // Bun drops the cache key when resolving a file URL.
+    const spec = process.versions.bun ? file : pathToFileURL(file).href
+    return import(spec + '?t=' + Date.now() + '-' + ++import_seq)
+  },
   isScalar = (val) =>
     typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean',
   isFilePath = (spec) => spec.includes('/') || spec.includes('\\') || spec.endsWith('.js'),
